@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZenithTask // Premium Productivity Dashboard</title>
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient background glow elements -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <div class="app-container">
+    <!-- Sidebar / Brand / Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 11L12 14L22 4" stroke="url(#logoGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 12V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V5C3 3.89543 3.89543 3 5 3H16" stroke="url(#logoGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="3" y1="3" x2="22" y2="21" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#8b5cf6"/>
+                <stop offset="1" stop-color="#ec4899"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h1>ZenithTask</h1>
+      </div>
+      <div class="header-right">
+        <span id="current-date" class="current-date">Saturday, Jul 4</span>
+        <button id="toggle-form-btn" class="btn btn-primary" aria-label="Create new task">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>New Task</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Dashboard Stats Panel -->
+      <section class="dashboard-panel glass-card">
+        <div class="stats-left">
+          <h2>Your Dashboard</h2>
+          <p class="subtitle" id="dashboard-subtitle">Let's stay productive today!</p>
+          
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon icon-total">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-num" id="stat-total">0</span>
+                <span class="stat-label">Total Tasks</span>
+              </div>
+            </div>
+            
+            <div class="stat-card">
+              <div class="stat-icon icon-active">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-num" id="stat-active">0</span>
+                <span class="stat-label">Active</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon icon-completed">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-num" id="stat-completed">0</span>
+                <span class="stat-label">Completed</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon icon-overdue">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-num" id="stat-overdue">0</span>
+                <span class="stat-label">Overdue</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-right">
+          <div class="progress-ring-container">
+            <svg class="progress-ring" width="120" height="120">
+              <!-- Gradient definition for progress circle -->
+              <defs>
+                <linearGradient id="progressGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#a855f7" />
+                  <stop offset="100%" stop-color="#06b6d4" />
+                </linearGradient>
+              </defs>
+              <circle class="progress-ring-circle-bg" stroke="rgba(255,255,255,0.06)" stroke-width="10" fill="transparent" r="50" cx="60" cy="60"/>
+              <circle id="progress-circle" class="progress-ring-circle" stroke="url(#progressGrad)" stroke-width="10" stroke-linecap="round" fill="transparent" r="50" cx="60" cy="60" stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+            </svg>
+            <div class="progress-percentage">
+              <span id="completion-percentage">0%</span>
+              <span class="label">Completed</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Task Creator Panel (Drawer style, hidden by default but transitions smoothly) -->
+      <section id="task-creator" class="task-creator-drawer glass-card hidden">
+        <div class="creator-header">
+          <h3 id="form-title">Create New Task</h3>
+          <button id="close-creator-btn" class="icon-btn" aria-label="Close form">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <form id="task-form" autocomplete="off">
+          <input type="hidden" id="edit-task-id">
+          
+          <div class="form-group">
+            <label for="task-title">Title</label>
+            <input type="text" id="task-title" placeholder="What needs to be done?" required>
+          </div>
+
+          <div class="form-group">
+            <label for="task-desc">Description (Optional)</label>
+            <textarea id="task-desc" rows="2" placeholder="Add some context or details..."></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="task-priority">Priority</label>
+              <select id="task-priority">
+                <option value="low">Low Priority</option>
+                <option value="medium" selected>Medium Priority</option>
+                <option value="high">High Priority</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="task-category">Category</label>
+              <select id="task-category">
+                <option value="Personal" selected>Personal</option>
+                <option value="Work">Work</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Health">Health & Fitness</option>
+                <option value="Finance">Finance</option>
+                <option value="Others">Others</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="task-due">Due Date</label>
+              <input type="datetime-local" id="task-due">
+            </div>
+          </div>
+
+          <!-- Add Initial Subtasks -->
+          <div class="form-group subtasks-input-section">
+            <label>Subtasks (Checklist)</label>
+            <div class="subtask-creator-row">
+              <input type="text" id="temp-subtask-input" placeholder="Add a checklist item...">
+              <button type="button" id="add-temp-subtask-btn" class="btn btn-secondary btn-small">Add</button>
+            </div>
+            <ul id="temp-subtasks-list" class="temp-subtasks-list">
+              <!-- Dynamically populated before submission -->
+            </ul>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" id="cancel-task-btn" class="btn btn-secondary">Cancel</button>
+            <button type="submit" id="save-task-btn" class="btn btn-primary">Create Task</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Task View & Filters Panel -->
+      <section class="task-list-section">
+        
+        <!-- Filter Controls -->
+        <div class="filter-bar glass-card">
+          <!-- Text Search -->
+          <div class="search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="search-input" placeholder="Search tasks...">
+            <button id="clear-search-btn" class="clear-search-btn hidden" type="button">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Quick Filters -->
+          <div class="filters-container">
+            <!-- Status Tabs -->
+            <div class="filter-tabs">
+              <button class="filter-tab active" data-filter="all">All</button>
+              <button class="filter-tab" data-filter="active">Active</button>
+              <button class="filter-tab" data-filter="completed">Completed</button>
+              <button class="filter-tab" data-filter="overdue">Overdue</button>
+            </div>
+
+            <!-- More dropdown filters -->
+            <div class="dropdown-filters">
+              <div class="select-wrapper">
+                <select id="filter-category" class="filter-select">
+                  <option value="all">All Categories</option>
+                  <option value="Personal">Personal</option>
+                  <option value="Work">Work</option>
+                  <option value="Shopping">Shopping</option>
+                  <option value="Health">Health & Fitness</option>
+                  <option value="Finance">Finance</option>
+                  <option value="Others">Others</option>
+                </select>
+              </div>
+
+              <div class="select-wrapper">
+                <select id="filter-priority" class="filter-select">
+                  <option value="all">All Priorities</option>
+                  <option value="low">Low</option>
+                  <option value="medium">Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </div>
+
+              <div class="select-wrapper">
+                <select id="sort-by" class="filter-select">
+                  <option value="created-desc">Newest First</option>
+                  <option value="created-asc">Oldest First</option>
+                  <option value="due-asc">Due Date (Asc)</option>
+                  <option value="priority-desc">Priority (High to Low)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tasks Container -->
+        <div id="tasks-container" class="tasks-container">
+          <!-- Dynamic Task Cards will be rendered here -->
+          
+          <!-- Empty State (Fallback) -->
+          <div id="empty-state" class="empty-state glass-card">
+            <div class="empty-icon animate-bounce">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+              </svg>
+            </div>
+            <h3>No tasks found</h3>
+            <p>Get started by creating your first task or clearing active filters!</p>
+            <button id="empty-state-btn" class="btn btn-secondary btn-small">Create a Task</button>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- Custom Deletion Dialog Modal -->
+  <div id="confirm-modal" class="modal-overlay hidden">
+    <div class="modal-card glass-card">
+      <div class="modal-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2">
+          <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          <line x1="10" y1="11" x2="10" y2="17"></line>
+          <line x1="14" y1="11" x2="14" y2="17"></line>
+        </svg>
+      </div>
+      <h3>Delete Task?</h3>
+      <p>Are you sure you want to permanently delete this task? This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button id="modal-cancel-btn" class="btn btn-secondary">Cancel</button>
+        <button id="modal-confirm-btn" class="btn btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Area -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Confetti/Particle Canvas -->
+  <canvas id="particle-canvas" class="particle-canvas"></canvas>
+
+  <!-- App Code -->
+  <script src="app.js?v=2"></script>
+</body>
+</html>
